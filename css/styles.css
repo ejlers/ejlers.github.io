@@ -981,7 +981,9 @@ p:not(.crumb) a,
    cannot share a line at 350px, so the note goes under the term. The note sits
    one small step under its term, the same tight pair the work rows make of a
    name and its kicker, not a gutter apart: the gutter is for columns, and a
-   term and its own note are one thing, not two.
+   term and its own note are one thing, not two. The arrow goes down with the
+   note and sits on its last line, the way it sits on the wall's captions:
+   as tall as a line of text, so it is centred on that line.
 
    A short phone cannot hold the whole card, so the floor concept degrades the
    way every band does: source order, top down, and the page scrolls. The claim
@@ -989,9 +991,9 @@ p:not(.crumb) a,
    because the middle spacer is the first thing to give. */
 @media (max-width: 600px) {
 	.index__row {
-		align-items: flex-start;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
 		gap: var(--s1) var(--s4);
-		flex-wrap: wrap;
 	}
 
 	.index__term {
@@ -999,8 +1001,15 @@ p:not(.crumb) a,
 	}
 
 	.index__note {
-		order: 1;
-		flex-basis: 100%;
+		grid-row: 2;
+	}
+
+	.index__arrow {
+		grid-row: 2;
+		grid-column: 2;
+		align-self: end;
+		height: 1.5em;
+		margin-left: 0;
 	}
 
 	.index {
